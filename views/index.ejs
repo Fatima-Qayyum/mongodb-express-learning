@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chats</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <h1>All chats </h1>
+    <form action="/chats/new" method="get">
+    <button type="submit">New Chat</button>
+    </form>
+  <div class="chat-container">
+    <% chats.forEach(chat => { %>
+      <div class="chat">
+        <h3>Username: <%= chat.from %></h3>
+        <p>Message: <%= chat.message %></p>
+        <form action="/chats/<%= chat._id %>/edit" method="get">
+            <button>Edit</button>
+        </form>
+        <form action="/chats/<%= chat._id %>?_method=DELETE" method="post">
+            <button>Delete</button>
+        </form>
+        <p>To: <%= chat.to %></p>
+        
+<% let parts = chat.datedAt.toString().split(" "); %>
+<p>Date: <%= parts.slice(0, 3).join(" ") %></p>
+<p>time: <%= parts[4] %></p>
+
+
+      </div>
+    <% }) %>
+  </div>
+</body>
+
+</html>
+
+
+
+
+     
+</body>
+
+</html>

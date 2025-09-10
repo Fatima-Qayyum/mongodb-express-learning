@@ -6,8 +6,10 @@ mongoose.connect("mongodb://127.0.0.1:27017/Chat")
     from:String,
     message:String,
     to:String,
-    datedAt:Date
+    datedAt:{type:Date,default:Date.now}
   })
 
   const Chat=mongoose.model('Chat',chatSchema);
   module.exports=Chat;
+
+  
